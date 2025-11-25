@@ -86,7 +86,7 @@
                             </StackPanel>
                             <StackPanel Style="{StaticResource HorizontalPanel}">
                                 <TextBlock Text="Номер телефона: "></TextBlock>
-                                <TextBlock Text="{Binding PhoneNumber, StringFormat= {}{0:(###) ### ## ##}}"></TextBlock>
+                                <TextBlock Text="{Binding PhoneNumber, StringFormat={}{0:# (###) ### ## ##}}"/>
                             </StackPanel>
                             <StackPanel Style="{StaticResource HorizontalPanel}">
                                 <TextBlock Text="Диагноз: "></TextBlock>

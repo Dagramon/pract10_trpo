@@ -23,7 +23,7 @@ namespace pract7_trpo.Classes
         public string Diagnosis { get; set; }
         public string Recomendations { get; set; }
         public string ID { get; set; }
-        public string PhoneNumber { get; set; }
+        public long PhoneNumber { get; set; } = 89000000000;
 
         public ObservableCollection<Appointment> AppointmentStories { get; set; } = new();
 

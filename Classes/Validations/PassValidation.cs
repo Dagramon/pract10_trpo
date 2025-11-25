@@ -20,7 +20,6 @@ namespace pract7_trpo.Classes.Validations
             {
                 return new ValidationResult(false, "Значение не может быть пустым");
             }
-
             if (inputString.Length < 8)
             {
                 return new ValidationResult(false, $"Пароль должен содержать минимум 8 символов");
