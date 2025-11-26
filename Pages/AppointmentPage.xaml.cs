@@ -58,13 +58,20 @@ namespace pract7_trpo.Pages
         {
             if (File.Exists($"P_{currentPatient.ID}"))
             {
-                Appointment appointment = new Appointment() { Date = DateTime.Now, diagnosis = currentPatient.Diagnosis, doctor_id = currentPatient.LastDoctor, recomendations = currentPatient.Recomendations};
-                currentPatient.AppointmentStories.Add(appointment);
-                string jsonString = JsonSerializer.Serialize(currentPatient);
-                currentPatient.LastDoctorName = GetDoctorByID(currentPatient.LastDoctor.ToString());
-                File.WriteAllText($"P_{currentPatient.ID}", jsonString);
-                MessageBox.Show($"Данные о пациенте обновлены");
-                NavigationService.GoBack();
+                if (currentPatient.Diagnosis != null && currentPatient.Recomendations != null)
+                {
+                    Appointment appointment = new Appointment() { Date = DateTime.Now, diagnosis = currentPatient.Diagnosis, doctor_id = currentPatient.LastDoctor, recomendations = currentPatient.Recomendations };
+                    currentPatient.AppointmentStories.Add(appointment);
+                    string jsonString = JsonSerializer.Serialize(currentPatient);
+                    currentPatient.LastDoctorName = GetDoctorByID(currentPatient.LastDoctor.ToString());
+                    File.WriteAllText($"P_{currentPatient.ID}", jsonString);
+                    MessageBox.Show($"Данные о пациенте обновлены");
+                    NavigationService.GoBack();
+                }
+                else
+                {
+                    MessageBox.Show("Все поля должны быть заполнены и введены верно");
+                }
             }
         }
 

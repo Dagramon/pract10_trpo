@@ -4,10 +4,15 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:pract7_trpo.Pages"
+      xmlns:models="clr-namespace:pract7_trpo.Classes"
+      xmlns:converters="clr-namespace:pract7_trpo.Classes.Converters"
       xmlns:validators="clr-namespace:pract7_trpo.Classes.Validations"
       mc:Ignorable="d" 
       Title="AppointmentPage">
-
+    <Page.Resources>
+        <converters:AgeConverter x:Key="ageConverter"/>
+        <converters:AppointmentConverter x:Key="appointmentConverter"/>
+    </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition/>
@@ -25,6 +30,7 @@
                             <Label Content="Имя: "></Label>
                             <Label Content="Фамилия: "></Label>
                             <Label Content="Отчество: "></Label>
+                            <Label Content="Возраст: "></Label>
                             <Label Content="Последний врач: "></Label>
                             <Label Content="Дата рождения"></Label>
                         </StackPanel>
@@ -32,6 +38,7 @@
                             <Label Content="{Binding Name}"></Label>
                             <Label Content="{Binding LastName}"></Label>
                             <Label Content="{Binding MiddleName}"></Label>
+                            <Label Content="{Binding Birthday, Converter={StaticResource ageConverter}, UpdateSourceTrigger=PropertyChanged}"></Label>
                             <Label Content="{Binding LastDoctorName}"></Label>
                             <TextBlock Style="{DynamicResource BlockDate}" Text="{Binding Birthday, StringFormat={}{0:dd.MM.yyyy}}"></TextBlock>
                         </StackPanel>
@@ -80,7 +87,9 @@
                         </ItemsControl>
                     </StackPanel>
                 </StackPanel>
-                
+                <StackPanel Style="{StaticResource VerticalPanel}">
+                    <Label Content="{Binding AppointmentStories, Converter={StaticResource appointmentConverter}, UpdateSourceTrigger=PropertyChanged}"></Label>
+                </StackPanel>
                 <StackPanel>
                     <Button
                             Name="EditPatient"

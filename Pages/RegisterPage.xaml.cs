@@ -91,7 +91,7 @@ namespace pract7_trpo.Pages
             }
             else
             {
-                MessageBox.Show("Все поля должны быть заполнены");
+                MessageBox.Show("Все поля должны быть заполнены и введены верно");
             }
         }
 

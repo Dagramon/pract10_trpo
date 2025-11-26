@@ -85,7 +85,7 @@ namespace pract7_trpo.Pages
                     addedPatient.LastName != null &&
                     addedPatient.MiddleName != null &&
                     addedPatient.Birthday != null &&
-                    addedPatient.PhoneNumber != null)
+                    addedPatient.PhoneNumber != 0)
                 {
                     addedPatient.LastDoctor = Convert.ToInt32(currentDoctor.ID);
                     string ID = CreatePatientID();
@@ -102,7 +102,7 @@ namespace pract7_trpo.Pages
 
                 else
                 {
-                    MessageBox.Show("Все поля должны быть заполнены");
+                    MessageBox.Show("Все поля должны быть заполнены и введены верно");
                 }
             }
             else
